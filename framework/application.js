@@ -1,14 +1,25 @@
 import http from 'node:http';
 import { Router } from './router.js';
+import { runChain, finalHandler } from './pipeline.js';
+import { HttpError } from './errors.js';
 
 export class Application {
   router = new Router();
+  middlewares = [];
+  errorHandlers = [];
 
-  get(path, handler) { this.router.add('GET', path, handler); }
-  post(path, handler) { this.router.add('POST', path, handler); }
-  put(path, handler) { this.router.add('PUT', path, handler); }
-  patch(path, handler) { this.router.add('PATCH', path, handler); }
-  delete(path, handler) { this.router.add('DELETE', path, handler); }
+  // Функция с 4 аргументами считается обработчиком ошибок
+  use(...fns) {
+    for (const fn of fns) {
+      (fn.length === 4 ? this.errorHandlers : this.middlewares).push(fn);
+    }
+  }
+
+  get(path, ...handlers) { this.router.add('GET', path, handlers); }
+  post(path, ...handlers) { this.router.add('POST', path, handlers); }
+  put(path, ...handlers) { this.router.add('PUT', path, handlers); }
+  patch(path, ...handlers) { this.router.add('PATCH', path, handlers); }
+  delete(path, ...handlers) { this.router.add('DELETE', path, handlers); }
 
   // Запускает HTTP-сервер. handler вызывается, когда порт открыт,
   // а если открыть его не удалось, получает объект ошибки.
@@ -29,26 +40,33 @@ export class Application {
     return server;
   }
 
-  // Вызывается на каждый запрос: разбирает URL и ищет маршрут
+  // Вызывается на каждый запрос.
+  // Порядок: общие middleware -> маршрут -> обработчики ошибок.
   handle(req, res) {
     const { pathname, query } = parseUrl(req.url);
-    let route;
-
-    try {
-      route = this.router.find(req.method, pathname);
-    } catch (error) {
-      // decodeURIComponent бросает URIError на строках вроде '%zz'
-      if (!(error instanceof URIError)) throw error;
-      return sendText(res, 400, 'Некорректный URL\n');
-    }
-
-    if (!route) {
-      return sendText(res, 404, `Маршрут не найден: ${req.method} ${pathname}\n`);
-    }
-
-    req.params = route.params;
     req.query = query;
-    route.handler(req, res);
+
+    const routing = (req, res, next) => {
+      let route;
+
+      try {
+        route = this.router.find(req.method, pathname);
+      } catch (error) {
+        // decodeURIComponent бросает URIError на строках вроде '%zz'
+        if (!(error instanceof URIError)) throw error;
+        throw new HttpError(400, 'Некорректный URL');
+      }
+
+      if (!route) {
+        throw new HttpError(404, `Маршрут не найден: ${req.method} ${pathname}`);
+      }
+
+      req.params = route.params;
+      runChain(route.handlers, req, res, next);
+    };
+
+    const stack = [...this.middlewares, routing, ...this.errorHandlers];
+    runChain(stack, req, res, (error) => finalHandler(error, req, res));
   }
 }
 
@@ -66,9 +84,4 @@ function parseUrl(url) {
   );
 
   return { pathname, query };
-}
-
-function sendText(res, status, text) {
-  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end(text);
 }

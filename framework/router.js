@@ -4,8 +4,8 @@ const split = (path) => path.split('/').filter(Boolean);
 export class Router {
   routes = [];
 
-  add(method, path, handler) {
-    this.routes.push({ method, segments: split(path), handler });
+  add(method, path, handlers) {
+    this.routes.push({ method, segments: split(path), handlers });
   }
 
   // Первый подходящий маршрут в порядке регистрации или null
@@ -16,7 +16,7 @@ export class Router {
       if (route.method !== method) continue;
 
       const params = matchSegments(route.segments, parts);
-      if (params) return { handler: route.handler, params };
+      if (params) return { handlers: route.handlers, params };
     }
 
     return null;
