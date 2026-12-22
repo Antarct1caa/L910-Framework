@@ -1,0 +1,13 @@
+{
+  "name": "l910-framework",
+  "version": "1.0.0",
+  "description": "Минималистичный веб-фреймворк на Node.js (вариант 15, Аптека)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
