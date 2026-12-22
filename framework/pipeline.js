@@ -63,6 +63,5 @@ export function finalHandler(error, req, res) {
   // Подробности внутренних ошибок клиенту не показываем
   const message = status >= 500 ? 'Внутренняя ошибка сервера' : failure.message;
 
-  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
-  res.end(JSON.stringify({ error: { status, message } }));
+  res.status(status).json({ error: { status, message } });
 }

@@ -2,6 +2,7 @@ import http from 'node:http';
 import { Router } from './router.js';
 import { runChain, finalHandler } from './pipeline.js';
 import { HttpError } from './errors.js';
+import { extendResponse } from './response.js';
 
 export class Application {
   router = new Router();
@@ -43,6 +44,8 @@ export class Application {
   // Вызывается на каждый запрос.
   // Порядок: общие middleware -> маршрут -> обработчики ошибок.
   handle(req, res) {
+    extendResponse(res);
+
     const { pathname, query } = parseUrl(req.url);
     req.query = query;
 

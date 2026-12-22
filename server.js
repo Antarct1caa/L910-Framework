@@ -1,5 +1,4 @@
-import createApp from './framework/index.js';
-import { HttpError } from './framework/errors.js';
+import createApp, { bodyParser, HttpError } from './framework/index.js';
 
 const PORT = process.env.PORT || 3000;
 const app = createApp();
@@ -13,6 +12,9 @@ app.use((req, res, next) => {
   next();
 });
 
+// Разбирает JSON из тела запроса в req.body
+app.use(bodyParser());
+
 // Middleware конкретного маршрута: id должен быть числом
 const checkId = (req, res, next) => {
   if (!/^\d+$/.test(req.params.id)) {
@@ -23,8 +25,8 @@ const checkId = (req, res, next) => {
 
 // Временный обработчик, на этапе 5 его заменит CRUD
 const debug = (req, res) => {
-  res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-  res.end(JSON.stringify({ method: req.method, params: req.params, query: req.query }));
+  const { method, params, query, body } = req;
+  res.status(method === 'POST' ? 201 : 200).json({ method, params, query, body });
 };
 
 app.get('/medicines', debug);
