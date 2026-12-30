@@ -68,4 +68,21 @@ export function crud(app, path, file, schema) {
         save(items);
         res.json(items[index]);
     });
+    app.patch(`${path}/:id`, (req, res) => {
+        const items = load();
+        const index = findIndex(items, req.params.id);
+        validate(req.body, schema, true);
+
+        const item = { ...items[index] };
+        for (const [key, value] of Object.entries(req.body)) {
+            if (schema[key] === 'number') item[key] += value;
+            else if (schema[key] === 'array') item[key] = [...item[key], ...value];
+            else item[key] = value;
+        }
+        item.revision = (item.revision ?? 0) + 1;
+
+        items[index] = item;
+        save(items);
+        res.json(item);
+    });
 }
