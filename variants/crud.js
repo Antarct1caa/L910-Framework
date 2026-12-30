@@ -51,4 +51,21 @@ export function crud(app, path, file, schema) {
         save(items);
         res.json(removed);
     });
+    app.post(path, (req, res) => {
+        validate(req.body, schema);
+        const items = load();
+        const id = Math.max(0, ...items.map((item) => item.id)) + 1;
+        const item = { id, ...req.body };
+        save([...items, item]);
+        res.status(201).json(item);
+    });
+
+    app.put(`${path}/:id`, (req, res) => {
+        const items = load();
+        const index = findIndex(items, req.params.id);
+        validate(req.body, schema);
+        items[index] = { id: items[index].id, ...req.body };
+        save(items);
+        res.json(items[index]);
+    });
 }
