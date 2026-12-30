@@ -1,6 +1,5 @@
 import { HttpError } from './errors.js';
 
-// Middleware: читает тело запроса из потока и кладёт объект в req.body
 export function bodyParser({ limit = 1024 * 1024 } = {}) {
   return async (req, res, next) => {
     const raw = await readBody(req, limit);
@@ -23,7 +22,6 @@ export function bodyParser({ limit = 1024 * 1024 } = {}) {
   };
 }
 
-// req — читаемый поток: данные приходят кусками (Buffer)
 async function readBody(req, limit) {
   const chunks = [];
   let size = 0;
@@ -31,7 +29,6 @@ async function readBody(req, limit) {
   try {
     for await (const chunk of req) {
       size += chunk.length;
-      // Сверх лимита не копим, но дочитываем, чтобы клиент получил ответ
       if (size <= limit) chunks.push(chunk);
     }
   } catch {

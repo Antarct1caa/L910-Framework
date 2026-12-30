@@ -1,6 +1,4 @@
-// Выполняет функции из stack по очереди.
-// Обычная middleware: (req, res, next). Обработчик ошибок: (error, req, res, next).
-// done вызывается, когда цепочка закончилась.
+
 export function runChain(stack, req, res, done) {
   let index = 0;
 

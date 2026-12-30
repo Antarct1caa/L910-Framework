@@ -1,11 +1,10 @@
-// Добавляет в res методы status(), send() и json()
 export function extendResponse(res) {
   res.status = (code) => {
     if (!Number.isInteger(code) || code < 100 || code > 999) {
       throw new TypeError(`Некорректный статус: ${code}`);
     }
     res.statusCode = code;
-    return res; // чтобы работало res.status(201).json(...)
+    return res;
   };
 
   res.send = (body = '') => {
@@ -15,7 +14,6 @@ export function extendResponse(res) {
   };
 
   res.json = (data) => {
-    // JSON.stringify(undefined) не даёт строку, поэтому отправляем null
     const text = JSON.stringify(data) ?? 'null';
     return end(res, text, 'application/json; charset=utf-8');
   };
