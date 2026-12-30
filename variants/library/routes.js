@@ -8,4 +8,11 @@ export default (app) => {
         publishedAt: 'date',
         genres: 'array',
     });
+    crud(app, '/library/readers', new URL('./readers.json', import.meta.url), {
+        name: 'string',
+        age: 'number',
+        active: 'boolean',
+        registeredAt: 'date',
+        favoriteBooks: 'array',
+    });
 };
