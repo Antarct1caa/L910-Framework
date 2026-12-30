@@ -9,7 +9,6 @@ export class Application {
   middlewares = [];
   errorHandlers = [];
 
-  // Функция с 4 аргументами считается обработчиком ошибок
   use(...fns) {
     for (const fn of fns) {
       (fn.length === 4 ? this.errorHandlers : this.middlewares).push(fn);
@@ -22,8 +21,7 @@ export class Application {
   patch(path, ...handlers) { this.router.add('PATCH', path, handlers); }
   delete(path, ...handlers) { this.router.add('DELETE', path, handlers); }
 
-  // Запускает HTTP-сервер. handler вызывается, когда порт открыт,
-  // а если открыть его не удалось, получает объект ошибки.
+
   listen(port, handler) {
     const server = http.createServer((req, res) => this.handle(req, res));
 
@@ -41,8 +39,7 @@ export class Application {
     return server;
   }
 
-  // Вызывается на каждый запрос.
-  // Порядок: общие middleware -> маршрут -> обработчики ошибок.
+
   handle(req, res) {
     extendResponse(res);
 
@@ -55,7 +52,6 @@ export class Application {
       try {
         route = this.router.find(req.method, pathname);
       } catch (error) {
-        // decodeURIComponent бросает URIError на строках вроде '%zz'
         if (!(error instanceof URIError)) throw error;
         throw new HttpError(400, 'Некорректный URL');
       }
@@ -73,7 +69,6 @@ export class Application {
   }
 }
 
-// '/a?x=1&x=2' -> { pathname: '/a', query: { x: ['1', '2'] } }
 function parseUrl(url) {
   const mark = url.indexOf('?');
   const pathname = mark === -1 ? url : url.slice(0, mark);
