@@ -57,6 +57,14 @@ function crud(app, path, file, schema) {
         save([...items, item]);
         res.status(201).json(item);
     });
+    app.put(`${path}/:id`, (req, res) => {
+        const items = load();
+        const index = findIndex(items, req.params.id);
+        validate(req.body, schema);
+        items[index] = { id: items[index].id, ...req.body };
+        save(items);
+        res.json(items[index]);
+    });
 }
 
     export default (app) => {
