@@ -1,4 +1,13 @@
 [
-  { "id": 1, "name": "Анна Петрова", "age": 20, "active": true, "registeredAt": "2025-09-01", "favoriteBooks": ["Мастер и Маргарита"] },
-  { "id": 2, "name": "Иван Сидоров", "age": 22, "active": false, "registeredAt": "2024-02-15", "favoriteBooks": [] }
+  { "id": 1,
+    "name": "Анна Петрова",
+    "age": 20, "active": true,
+    "registeredAt": "2025-09-01",
+    "favoriteBooks": ["Мастер и Маргарита"] },
+  { "id": 2,
+    "name": "Иван Сидоров",
+    "age": 22,
+    "active": false,
+    "registeredAt": "2024-02-15",
+    "favoriteBooks": [] }
 ]

@@ -1,0 +1,8 @@
+[
+  { "id": 1,
+    "name": "Ольга Иванова",
+    "bonus": 10,
+    "active": true,
+    "registeredAt": "2026-03-12",
+    "purchases": ["Парацетамол"] }
+]

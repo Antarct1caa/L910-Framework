@@ -1,0 +1,8 @@
+[
+  { "id": 1,
+    "title": "Парацетамол",
+    "price": 3,
+    "prescription": false,
+    "expiresAt": "2028-05-01",
+    "ingredients": ["парацетамол"] }
+]
