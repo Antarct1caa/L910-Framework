@@ -1,7 +1,30 @@
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { HttpError } from '../../framework/index.js';
+const checks = {
+    string: (v) => typeof v === 'string' && v.trim() !== '',
+    number: (v) => Number.isFinite(v),
+    boolean: (v) => typeof v === 'boolean',
+    date: (v) => typeof v === 'string' && !Number.isNaN(Date.parse(v)),
+    array: (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),
+};
 
-function crud(app, path, file) {
+function validate(body, schema, partial) {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        throw new HttpError(400, 'Тело запроса должно быть JSON-объектом');
+    }
+    const keys = Object.keys(body);
+    const unknown = keys.find((key) => !Object.hasOwn(schema, key));
+    if (unknown) throw new HttpError(400, `Неизвестное поле: ${unknown}`);
+    if (keys.length === 0) throw new HttpError(400, 'Тело запроса пустое');
+
+    for (const [key, type] of Object.entries(schema)) {
+        if (partial && !Object.hasOwn(body, key)) continue;
+        if (!checks[type](body[key])) {
+            throw new HttpError(400, `Поле ${key} должно иметь тип ${type}`);
+        }
+    }
+}
+function crud(app, path, file, schema) {
     const load = () => JSON.parse(readFileSync(file, 'utf8'));
     const save = (items) => {
         const temp = new URL(`${file.href}.tmp`);
@@ -28,6 +51,12 @@ function crud(app, path, file) {
     });
 }
 
-export default (app) => {
-    crud(app, '/circus/performers', new URL('./performers.json', import.meta.url));
-};
+    export default (app) => {
+        crud(app, '/circus/performers', new URL('./performers.json', import.meta.url), {
+            name: 'string',
+            age: 'number',
+            active: 'boolean',
+            hiredAt: 'date',
+            skills: 'array',
+        });
+    };
