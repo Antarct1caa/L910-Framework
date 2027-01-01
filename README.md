@@ -17,3 +17,10 @@
 - `PUT /:id` заменить
 - `PATCH /:id` числа прибавляются, массивы дополняются, revision растёт
 - `DELETE /:id` удалить
+- 
+## Вариант 15. Аптека
+
+- Лекарства (`variants/pharmacy/medicines.json`): id, title , price , prescription , expiresAt, ingredients .
+- Покупатели (`variants/pharmacy/customers.json`): id, name , bonus , active , registeredAt , purchases .
+
+Маршруты `/pharmacy/medicines` и `/pharmacy/customers`
