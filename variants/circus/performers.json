@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": 1,
+    "name": "Anna",
+    "age": 25,
+    "active": true,
+    "hiredAt": "2025-01-10",
+    "skills": [
+      "clown"
+    ]
+  }
+]
