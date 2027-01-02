@@ -26,6 +26,8 @@ form { margin-top: 24px; }
 textarea { width: 100%; margin: 10px 0; padding: 10px; border: 1px solid #c5cbe0; border-radius: 8px; font-family: Consolas, monospace; }
 #add { background: var(--accent); color: #fff; }
 #message { color: #a51d1d; }
+#put, #patch { background: #f5b942; color: var(--ink); }
+.card .edit { background: #e6eaff; color: var(--accent); margin-right: 8px; }
 </style>
 </head>
 <body>
@@ -40,6 +42,8 @@ textarea { width: 100%; margin: 10px 0; padding: 10px; border: 1px solid #c5cbe0
 <label for="body">Новая запись (JSON, без id)</label>
 <textarea id="body" rows="8"></textarea>
 <button id="add">Добавить запись</button>
+<button id="put" type="button" hidden>Сохранить целиком (PUT)</button>
+<button id="patch" type="button" hidden>Изменить частично (PATCH)</button>
 </form>
 </main>
 <script>
@@ -50,8 +54,8 @@ const sections = {
   '/pharmacy/customers': 'Покупатели',
   '/circus/performers': 'Артисты',
   '/circus/shows': 'Представления',
-  '/cinema/movies': 'Фильмы',
-  '/cinema/halls': 'Залы',
+  '/electrical/devices': 'Приборы',
+  '/electrical/electricians': 'Электрики',
 };
 const tabs = document.querySelector('#tabs');
 const path = { value: '/library/books' };
@@ -66,7 +70,27 @@ async function request(url, options) {
   return res.ok ? data : null;
 }
 
+let editId = null;
+
+function setEditing(on) {
+  document.querySelector('#put').hidden = !on;
+  document.querySelector('#patch').hidden = !on;
+}
+
+async function save(method) {
+  const saved = await request(`${path.value}/${editId}`, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: body.value,
+  });
+  if (saved) show();
+}
+
+document.querySelector('#put').onclick = () => save('PUT');
+document.querySelector('#patch').onclick = () => save('PATCH');
+
 async function show() {
+  setEditing(false);
   const items = await request(path.value);
   if (!items) return;
   list.replaceChildren(...items.map((item) => {
@@ -92,7 +116,18 @@ async function show() {
       await request(`${path.value}/${item.id}`, { method: 'DELETE' });
       show();
     };
-    card.append(button);
+    const edit = document.createElement('button');
+    edit.className = 'edit';
+    edit.textContent = 'Изменить';
+    edit.onclick = () => {
+      const { id, revision, ...data } = item;
+      editId = id;
+      body.value = JSON.stringify(data, null, 2);
+      setEditing(true);
+      message.textContent = `Изменяется запись ${id}. Для PATCH оставьте только нужные поля.`;
+      body.focus();
+    };
+    card.append(edit, button);
     return card;
   }));
   const { id, revision, ...example } = items[0] ?? {};

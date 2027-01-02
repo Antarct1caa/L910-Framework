@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
-import { HttpError } from '/../framework/index.js';
+import { HttpError } from '../framework/index.js';
 
 const checks = {
     string: (v) => typeof v === 'string' && v.trim() !== '',

@@ -2,22 +2,24 @@
   {
     "id": 1,
     "title": "Мастер и Маргарита",
-    "pages": 490,
+    "pages": 400,
     "available": true,
     "publishedAt": "1967-01-01",
     "genres": [
+      "роман",
       "роман"
-    ],
-    "revision": 2
+    ]
   },
   {
     "id": 2,
     "title": "Пикник на обочине",
-    "pages": 224,
+    "pages": 448,
     "available": false,
     "publishedAt": "1972-01-01",
     "genres": [
+      "фантастика",
       "фантастика"
-    ]
+    ],
+    "revision": 1
   }
 ]
