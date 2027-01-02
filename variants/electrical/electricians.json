@@ -1,0 +1,8 @@
+[
+  { "id": 1,
+    "name": "Пётр Волков",
+    "experience": 5,
+    "certified": true,
+    "hiredAt": "2022-06-01",
+    "skills": ["монтаж проводки"] }
+]
