@@ -6,18 +6,13 @@
 
 - Книги (`variants/library/books.json`): id, title, pages, available, publishedAt, genres .
 - Читатели (`variants/library/readers.json`): id, name, age, active, registeredAt, favoriteBooks.
+Маршруты `/library/books` и `/library/readers`:
+## Вариант 10. Цирк
 
-## Роутинг
+- Артисты (`variants/circus/performers.json`): id, name, age, active, hiredAt, skills.
+- Представления (`variants/circus/shows.json`): id, title, price, soldOut, date, acts.
 
-Маршруты одинаковые для `/library/books` и `/library/readers`:
-
-- `GET /` список
-- `GET /:id` одна запись
-- `POST /` создать 
-- `PUT /:id` заменить
-- `PATCH /:id` числа прибавляются, массивы дополняются, revision растёт
-- `DELETE /:id` удалить
-- 
+Маршруты `/circus/performers` и `/circus/shows`.
 ## Вариант 15. Аптека
 
 - Лекарства (`variants/pharmacy/medicines.json`): id, title , price , prescription , expiresAt, ingredients .
@@ -25,9 +20,11 @@
 
 Маршруты `/pharmacy/medicines` и `/pharmacy/customers`
 
-## Цирк
+## Роутинг
 
-- Артисты (`variants/circus/performers.json`): id, name, age, active, hiredAt, skills.
-- Представления (`variants/circus/shows.json`): id, title, price, soldOut, date, acts.
-
-Для `/circus/performers` и `/circus/shows`.
+- `GET /` список
+- `GET /:id` одна запись
+- `POST /` создать 
+- `PUT /:id` заменить
+- `PATCH /:id` числа прибавляются, массивы дополняются, revision растёт
+- `DELETE /:id` удалить
