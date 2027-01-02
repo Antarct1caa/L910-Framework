@@ -1,30 +1,27 @@
 # L910-Framework
 
-Запуск: `npm i` и `npm start`.
+Запуск: `npm i` и `npm start`. Веб-страница: http://localhost:3000
 
-## Вариант 5. Библиотека
+Во всех сущностях есть id (number) и поля перечисленных типов. Date хранится строкой.
 
-- Книги (`variants/library/books.json`): id, title, pages, available, publishedAt, genres .
-- Читатели (`variants/library/readers.json`): id, name, age, active, registeredAt, favoriteBooks.
-Маршруты `/library/books` и `/library/readers`:
-## Вариант 10. Цирк
-
-- Артисты (`variants/circus/performers.json`): id, name, age, active, hiredAt, skills.
-- Представления (`variants/circus/shows.json`): id, title, price, soldOut, date, acts.
-
-Маршруты `/circus/performers` и `/circus/shows`.
-## Вариант 15. Аптека
-
-- Лекарства (`variants/pharmacy/medicines.json`): id, title , price , prescription , expiresAt, ingredients .
-- Покупатели (`variants/pharmacy/customers.json`): id, name , bonus , active , registeredAt , purchases .
-
-Маршруты `/pharmacy/medicines` и `/pharmacy/customers`
+| Вариант | Маршрут | string | number | boolean | Date | Array |
+|---|---|---|---|---|---|---|
+| 5. Библиотека | /library/books | title | pages | available | publishedAt | genres |
+| 5. Библиотека | /library/readers | name | age | active | registeredAt | favoriteBooks |
+| 10. Цирк | /circus/performers | name | age | active | hiredAt | skills |
+| 10. Цирк | /circus/shows | title | price | soldOut | date | acts |
+| 15. Аптека | /pharmacy/medicines | title | price | prescription | expiresAt | ingredients |
+| 15. Аптека | /pharmacy/customers | name | bonus | active | registeredAt | purchases |
+| 21. Электротехника | /electrical/devices | name | voltage | working | producedAt | parts |
+| 21. Электротехника | /electrical/electricians | name | experience | certified | hiredAt | skills |
 
 ## Роутинг
 
-- `GET /` список
-- `GET /:id` одна запись
-- `POST /` создать 
-- `PUT /:id` заменить
-- `PATCH /:id` числа прибавляются, массивы дополняются, revision растёт
-- `DELETE /:id` удалить
+Для каждого маршрута из таблицы:
+
+- `GET /маршрут` список
+- `GET /маршрут/:id` одна запись
+- `POST /маршрут` создать
+- `PUT /маршрут/:id` заменить
+- `PATCH /маршрут/:id` числа прибавляются, массивы дополняются, revision растёт
+- `DELETE /маршрут/:id` удалить
