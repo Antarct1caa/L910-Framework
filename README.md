@@ -24,3 +24,10 @@
 - Покупатели (`variants/pharmacy/customers.json`): id, name , bonus , active , registeredAt , purchases .
 
 Маршруты `/pharmacy/medicines` и `/pharmacy/customers`
+
+## Цирк
+
+- Артисты (`variants/circus/performers.json`): id, name, age, active, hiredAt, skills.
+- Представления (`variants/circus/shows.json`): id, title, price, soldOut, date, acts.
+
+Для `/circus/performers` и `/circus/shows`.
